@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Content Editor — COMERN TWENTYSIX CODETECH AND NET SOLUTIONS</title>
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<style>
+  :root{--bg:#071226;--card:#0d1c3a;--line:rgba(255,255,255,.12);--g:#12b886;--m:#3cf0b4;--gold:#f2cb9a;--t:#eaf0ff;--mu:#9fb2d3}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px 16px 120px}
+  .wrap{max-width:860px;margin:0 auto}
+  h1{font-size:1.6rem;margin:0 0 6px} h2{font-size:1.1rem;color:var(--gold);margin:0 0 14px}
+  p.hint{color:var(--mu);margin:0 0 18px;font-size:.93rem}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:20px}
+  .steps{background:rgba(18,184,134,.1);border:1px solid var(--g);border-radius:14px;padding:14px 18px;margin-bottom:20px;font-size:.93rem}
+  .steps ol{margin:6px 0 0;padding-left:20px}
+  label{display:block;font-size:.82rem;font-weight:600;color:#cfdcf3;margin-bottom:12px}
+  input[type=text],input[type=url],textarea{width:100%;margin-top:5px;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:#050d1f;color:#fff;font:inherit}
+  textarea{min-height:70px;resize:vertical}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  @media(max-width:620px){.grid{grid-template-columns:1fr}}
+  .item{border:1px dashed var(--line);border-radius:14px;padding:14px;margin-bottom:14px;background:rgba(255,255,255,.02)}
+  .prev{display:block;width:100%;max-height:160px;object-fit:cover;border-radius:10px;margin:6px 0 10px;background:#050d1f}
+  button{font:inherit;cursor:pointer;border-radius:99px;padding:10px 20px;font-weight:700;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--t)}
+  button.pri{background:var(--g);color:#03150e;border-color:var(--m)} button.del{color:#ff9b9b;padding:6px 14px;font-size:.85rem}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(5,12,28,.95);border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .chk{display:flex;gap:8px;align-items:center;font-weight:500}
+  .chk input{width:auto;margin:0}
+  small.f{color:var(--mu);font-weight:400}
+  #msg{text-align:center;color:var(--m);min-height:1.4em;font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Website Content Editor</h1>
+  <p class="hint">Edit your details and portfolio here, then download the updated <b>site-data.js</b>. This page only prepares the file — it cannot change your live site by itself.</p>
+
+  <div class="steps"><b>How to publish your changes</b>
+    <ol>
+      <li>Edit the fields below. For each project, tap <i>Choose image</i>.</li>
+      <li>Tap <b>Download site-data.js</b>.</li>
+      <li>On GitHub: upload the project images into the <code>assets/portfolio/</code> folder (use the same file names), and upload <code>site-data.js</code> into the <code>js/</code> folder (replace the old one).</li>
+      <li>Wait about a minute — your live site updates.</li>
+    </ol>
+  </div>
+
+  <div class="box"><h2>Contact details</h2><p class="hint">Leave a field empty to hide it.</p><div class="grid" id="contact"></div></div>
+  <div class="box"><h2>Social links</h2><p class="hint">Full links, e.g. https://facebook.com/yourpage</p><div class="grid" id="social"></div></div>
+  <div class="box"><h2>Three highlights (under the hero)</h2><div id="stats"></div></div>
+  <div class="box"><h2>Portfolio</h2><div id="portfolio"></div><button type="button" id="addp">+ Add project</button></div>
+  <div class="box"><h2>Client testimonials</h2><p class="hint">Only add real feedback from real clients. Leave empty to hide this section.</p><div id="tests"></div><button type="button" id="addt">+ Add testimonial</button></div>
+</div>
+
+<div class="bar"><div id="msg" style="width:100%"></div>
+  <button class="pri" id="dl" type="button">Download site-data.js</button>
+  <button id="cp" type="button">Copy code</button>
+</div>
+
+<script src="js/site-data.js"></script>
+<script>
+(function(){
+  var D = JSON.parse(JSON.stringify(window.SITE_DATA || {}));
+  D.contact = D.contact || {}; D.social = D.social || {}; D.stats = D.stats || []; D.portfolio = D.portfolio || []; D.testimonials = D.testimonials || [];
+  var $ = function(s){return document.querySelector(s)};
+  function mk(tag, props, kids){ var n=document.createElement(tag); Object.keys(props||{}).forEach(function(k){ if(k==="text") n.textContent=props[k]; else n[k]=props[k]; }); (kids||[]).forEach(function(c){n.appendChild(c)}); return n; }
+  function field(label, obj, key, opts){
+    opts = opts||{}; var inp = mk(opts.area?"textarea":"input", {type:"text", value: obj[key]||""});
+    if(opts.area) inp.value = obj[key]||"";
+    inp.addEventListener("input", function(){ obj[key]=inp.value; });
+    return mk("label", {}, [document.createTextNode(label), inp]);
+  }
+  var contactLabels = {email:"Email",phone:"Phone",whatsapp:"WhatsApp (digits only, e.g. 265888000000)",address:"Location",hours:"Working hours"};
+  Object.keys(contactLabels).forEach(function(k){ $("#contact").appendChild(field(contactLabels[k], D.contact, k)); });
+  ["facebook","instagram","linkedin","x"].forEach(function(k){ D.social[k]=D.social[k]||""; $("#social").appendChild(field(k.charAt(0).toUpperCase()+k.slice(1)+" link", D.social, k)); });
+  for(var i=0;i<3;i++){ D.stats[i]=D.stats[i]||{value:"",label:""}; (function(s){ $("#stats").appendChild(mk("div",{className:"grid"},[field("Highlight word",s,"value"),field("Description",s,"label")])); })(D.stats[i]); }
+
+  function renderP(){
+    var box=$("#portfolio"); box.innerHTML="";
+    D.portfolio.forEach(function(p,i){
+      var prev = mk("img",{className:"prev",alt:""}); prev.src = p.image||""; prev.onerror=function(){prev.style.display="none"}; prev.onload=function(){prev.style.display="block"};
+      var path = field("Image path", p, "image");
+      var file = mk("input",{type:"file",accept:"image/*"});
+      file.addEventListener("change", function(){
+        var f=file.files[0]; if(!f) return;
+        var clean=f.name.toLowerCase().replace(/[^a-z0-9._-]+/g,"-");
+        p.image="assets/portfolio/"+clean; path.querySelector("input").value=p.image;
+        prev.style.display="block"; prev.src=URL.createObjectURL(f);
+        $("#msg").textContent="Remember to upload "+clean+" into assets/portfolio/ on GitHub.";
+      });
+      var sample = mk("input",{type:"checkbox",checked:!!p.sample}); sample.addEventListener("change",function(){p.sample=sample.checked});
+      var del = mk("button",{type:"button",className:"del",text:"Remove project"}); del.addEventListener("click",function(){ D.portfolio.splice(i,1); renderP(); });
+      box.appendChild(mk("div",{className:"item"},[
+        prev,
+        mk("label",{},[document.createTextNode("Choose image "), file]),
+        path,
+        mk("div",{className:"grid"},[field("Title",p,"title"),field("Category (e.g. Websites)",p,"category")]),
+        field("Short description",p,"description",{area:true}),
+        field("Project link (optional)",p,"link"),
+        mk("label",{className:"chk"},[sample, document.createTextNode("Show \"Sample\" tag (untick for real projects)")]),
+        del
+      ]));
+    });
+  }
+  function renderT(){
+    var box=$("#tests"); box.innerHTML="";
+    D.testimonials.forEach(function(t,i){
+      var del = mk("button",{type:"button",className:"del",text:"Remove"}); del.addEventListener("click",function(){ D.testimonials.splice(i,1); renderT(); });
+      box.appendChild(mk("div",{className:"item"},[ field("Quote",t,"quote",{area:true}), mk("div",{className:"grid"},[field("Client name",t,"name"),field("Role / business",t,"role")]), del ]));
+    });
+  }
+  $("#addp").addEventListener("click",function(){ D.portfolio.push({title:"",category:"Websites",description:"",image:"",link:"",sample:false}); renderP(); });
+  $("#addt").addEventListener("click",function(){ D.testimonials.push({quote:"",name:"",role:""}); renderT(); });
+  renderP(); renderT();
+
+  function build(){
+    var out = JSON.parse(JSON.stringify(D));
+    out.portfolio = out.portfolio.filter(function(p){return p.title || p.image});
+    out.testimonials = out.testimonials.filter(function(t){return t.quote});
+    out.portfolio.forEach(function(p){ if(!p.sample) delete p.sample; else p.sample=true; });
+    return "/* SITE CONTENT — generated by admin.html. Upload this file to the js/ folder. */\nwindow.SITE_DATA = " + JSON.stringify(out,null,2) + ";\n";
+  }
+  $("#dl").addEventListener("click",function(){
+    var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([build()],{type:"text/javascript"})); a.download="site-data.js"; document.body.appendChild(a); a.click(); a.remove();
+    $("#msg").textContent="Downloaded. Now upload it to the js/ folder on GitHub.";
+  });
+  $("#cp").addEventListener("click",function(){
+    var t=build(); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("#msg").textContent="Code copied."},function(){$("#msg").textContent="Copy not available — use Download instead."});
+  });
+})();
+</script>
+</body>
+</html>
