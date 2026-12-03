@@ -10,15 +10,15 @@
    ========================================================== */
 window.SITE_DATA = {
   contact: {
-    email: "hello@comern26.example",
-    phone: "+265 000 000 000",
-    whatsapp: "",                       // digits only, e.g. 265888000000 (shows a WhatsApp button)
-    address: "Your town, Malawi",
+    email: "ernestkambadya4@gmail.com",
+    phone: "+265 888 589 809",
+    whatsapp: "+265997348224",                       // digits only, e.g. 265888000000 (shows a WhatsApp button)
+    address: "Lilongwe, Malawi",
     hours: "Mon – Fri, 8:00 – 17:00"
   },
 
   // Full links, e.g. "https://facebook.com/yourpage". Empty = icon hidden.
-  social: { facebook: "", linkedin: "", instagram: "", x: "" },
+  social: { facebook: "https://www.facebook.com/share/1H1iCUYfQr/", linkedin: "https://www.linkedin.com/in/ernest-kambadya-37339b405?utm_source=share_via&utm_content=profile&utm_medium=member_android", instagram: "https://www.instagram.com/comern26?bqrl=MXRkMG43YmJlejVoeQ==", x: "" },
 
   // Three short highlights shown under the hero.
   stats: [
