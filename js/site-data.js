@@ -29,6 +29,7 @@ window.SITE_DATA = {
 
   // Your work. "sample": true shows a small "Sample" tag — remove it for real projects.
   portfolio: [
+    { title: "Schofield School Management System", category: "Web Apps", description: "Student records, marks, report cards, fees and timetables for schools in Malawi.", image: "assets/portfolio/schofield.jpg", link: "" },
     { title: "Sample Project 1", category: "Websites", description: "Replace this with one of your own projects.", image: "assets/portfolio/sample-1.svg", link: "", sample: true },
     { title: "Sample Project 2", category: "Online Shops", description: "Add a short description of what you built.", image: "assets/portfolio/sample-2.svg", link: "", sample: true },
     { title: "Sample Project 3", category: "Websites", description: "Upload a screenshot into assets/portfolio/.", image: "assets/portfolio/sample-3.svg", link: "", sample: true }
