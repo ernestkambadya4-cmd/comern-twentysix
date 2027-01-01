@@ -10,8 +10,7 @@
 
   /* ---------- Content from js/site-data.js ---------- */
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
-  function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : ""; }
-  (function renderContent() {
+  function safeUrl(u) { return /^(https?:\/\/|timeflow\/)/i.test(u || "") ? u : ""; }  (function renderContent() {
     var D = window.SITE_DATA || {}, C = D.contact || {};
 
     // Contact details (empty value hides the row)
